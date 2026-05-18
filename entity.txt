@@ -1,0 +1,270 @@
+package com.insta.post.entity;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "comments")
+@Data
+public class Comment {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long commentId;
+
+    @ManyToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "post_id")
+    private Post post;
+
+    private Long userId;
+
+    private String comment;
+
+    private LocalDateTime createdAt;
+
+    private LocalDateTime updatedAt;
+
+}
+
+package com.insta.post.entity;
+
+import java.time.LocalDateTime;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.Data;
+
+@Entity
+@Table(name = "hashtags")
+@Data
+public class Hashtag {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long hashtagId;
+
+    private String tag;
+
+    private Long usageCount;
+
+    private LocalDateTime createdAt;
+}
+package com.insta.post.entity;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "likes")
+@Data
+public class Like {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long likeId;
+
+    private Long userId;
+
+    @ManyToOne
+    @JoinColumn(name = "post_id")
+    private Post post;
+    private LocalDateTime createdAt;
+}
+package com.insta.post.entity;
+
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.insta.post.dto.Visibility;
+
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+import lombok.Data;
+
+@Entity
+@Table(name = "posts")
+@Data
+public class Post {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long postId;
+    private Long userId;
+    private String caption;
+    @OneToMany(cascade = CascadeType.ALL)
+    private List<PostMedia> mediaList = new ArrayList<>();
+    private Visibility visibility;
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
+    @JsonIgnore
+    @OneToMany(cascade = CascadeType.ALL)
+    private List<Comment> comments;
+    @JsonIgnore
+    @OneToMany(cascade = CascadeType.ALL)
+    private List<View> views;
+    @JsonIgnore
+    @OneToMany(cascade = CascadeType.ALL)
+    private List<PostHashtag> postHashTags;
+    @JsonIgnore
+    @OneToMany(cascade = CascadeType.ALL)
+    private List<SavedPost> savedPosts;
+    @JsonIgnore
+    @OneToMany(cascade = CascadeType.ALL)
+    private List<Like> likes;
+}
+package com.insta.post.entity;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import lombok.Data;
+
+@Entity
+@Table(name = "post_hashtags")
+@Data
+public class PostHashtag {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long postHashtagId;
+
+    @ManyToOne
+    @JoinColumn(name = "post_id")
+    private Post post;
+
+    @ManyToOne
+    @JoinColumn(name = "hashtag_id")
+    private Hashtag hashtag;
+}
+package com.insta.post.entity;
+
+import com.insta.post.dto.MediaType;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.Lob;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import lombok.Data;
+
+@Entity
+@Table
+@Data
+public class PostMedia {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long mediaId;
+    @Lob
+    @Column(columnDefinition = "LONGBLOB")
+    private byte[] media;
+    @Enumerated(EnumType.STRING)
+    private MediaType mediaType;
+    private Integer mediaOrder;
+    @ManyToOne
+    @JoinColumn(name = "post_id")
+    private Post post;
+}
+package com.insta.post.entity;
+
+import java.time.LocalDateTime;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import lombok.Data;
+@Entity
+@Table(name = "saved_posts")
+@Data
+public class SavedPost {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long savedPostId;
+    private Long userId;
+
+    @ManyToOne
+    @JoinColumn(name = "post_id")
+    private Post post;
+
+    private LocalDateTime createdAt;
+}
+
+package com.insta.post.entity;
+
+import java.time.LocalDateTime;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import lombok.Data;
+@Entity
+@Table(name = "saved_posts")
+@Data
+public class SavedPost {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long savedPostId;
+    private Long userId;
+
+    @ManyToOne
+    @JoinColumn(name = "post_id")
+    private Post post;
+
+    private LocalDateTime createdAt;
+}
+
+  package com.insta.post.entity;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "views")
+@Data
+public class View {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long postViewId;
+
+    private Long userId;
+
+    @ManyToOne
+    @JoinColumn(name = "post_id")
+    private Post post;
+
+    private LocalDateTime viewedAt;
+}
+ 

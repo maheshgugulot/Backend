@@ -1,0 +1,223 @@
+ package com.insta.post.dto;
+
+import java.time.LocalDateTime;
+
+import lombok.Data;
+@Data
+public class CommentDTO {
+    private Long commentId;
+
+    private Long postId;
+
+    private Long userId;
+
+    private String comment;
+
+    private LocalDateTime createdAt;
+
+    private LocalDateTime updatedAt;
+}
+package com.insta.post.dto;
+
+import java.time.LocalDateTime;
+
+import lombok.Data;
+
+@Data
+public class HashtagDTO {
+    private Long hashtagId;
+
+    private String tag;
+    
+    private Long usageCount;
+    
+    private LocalDateTime createdAt;
+}
+package com.insta.post.dto;
+
+import java.time.LocalDateTime;
+
+import lombok.Data;
+
+@Data
+public class LikeDTO {
+    private Long likeId;
+
+    private Long userId;
+
+    private Long postId;
+
+    private LocalDateTime createdAt;
+}
+package com.insta.post.dto;
+
+
+
+public enum MediaType {
+
+IMAGE,VIDEO
+
+}
+
+package com.insta.post.dto;
+
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.util.List;
+
+import jakarta.validation.constraints.NotNull;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Getter
+@Setter
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+public class PostAnalyticsDTO {
+   @NotNull
+   private Long postId;
+   private Long totalLikes;
+   private Long totalComments;
+   private Long totalViews;
+   private Long totalSaves;
+   private LocalDateTime postCreatedAt;
+   private List<String> hashtags;
+   @NotNull
+   private LocalDateTime createdAt;
+}
+
+package com.insta.post.dto;
+
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+
+
+import lombok.Data;
+
+@Data
+public class PostDTO {
+
+    private Long postId;
+    private Long userId;
+    private String caption;
+    private Visibility visibility;
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
+    private List<PostMediaDTO> mediaList = new ArrayList<>();
+}
+package com.insta.post.dto;
+
+
+
+import lombok.Data;
+
+
+
+@Data
+
+public class PostHashtagDTO {
+
+private Long postHashtagId;
+
+
+
+private Long postId;
+
+
+
+private HashtagDTO hashtag;
+
+}
+
+package com.insta.post.dto;
+
+
+
+import lombok.Data;
+
+
+
+@Data
+
+public class PostMediaDTO {
+
+private Long mediaId;
+
+private MediaType mediaType;
+
+private Integer mediaOrder;
+
+}
+
+package com.insta.post.dto;
+
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+
+import lombok.Data;
+
+@Data
+public class PostResponseDTO {
+    private Long postId;
+    private Long userId;
+    private String caption;
+    private List<String> hashtags;
+    private List<PostMediaDTO> mediaList = new ArrayList<>();
+   private Long totalLikes;
+   private Long totalComments;
+   private Long totalViews;
+   private Long totalSaves;
+    private LocalDateTime createdAt;
+}
+package com.insta.post.dto;
+
+
+
+import lombok.Data;
+
+
+
+@Data
+
+public class SavePostDTO {
+
+private Long savedPostId;
+
+private Long userId;
+
+private Long postId;
+
+}
+
+package com.insta.post.dto;
+
+import java.time.LocalDateTime;
+
+import lombok.Data;
+
+@Data
+public class ViewDTO {
+    private Long postViewId;
+
+    private Long userId;
+
+    private Long postId;
+
+    private LocalDateTime viewedAt;
+}
+package com.insta.post.dto;
+
+
+
+public enum Visibility {
+
+PUBLIC,PRIVATE,FOLLOWERS
+
+}
+
